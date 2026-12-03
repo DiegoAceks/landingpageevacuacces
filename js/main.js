@@ -18,8 +18,9 @@ const RT = { est: [['Sal de la sala por la puerta norte', 10], ['Gira a la izqui
   acc: [['Sal de la sala por la puerta norte', 10], ['Gira a la izquierda', 5], ['Avanza por la rampa oeste', 12], ['Llega a la zona de refugio B', 8]] };
 const ALT = { est: [['Regresa al pasillo', 6], ['Gira a la derecha', 5], ['Baja por la escalera B', 20], ['Sal al patio norte', 8]],
   acc: [['Regresa al pasillo', 6], ['Gira a la derecha', 5], ['Avanza por la rampa este', 14], ['Llega a la zona de refugio B', 8]] };
-const PACE = { est: 60, mu: 25, sr: 35 }, RISK = { 3: 'Crítico', 2: 'Alto', 1: 'Medio' };
-const route = () => (S.alt ? ALT : RT)[S.type === 'est' ? 'est' : 'acc'];
+const SPEED = { est: 1.2, mu: 0.6, sr: 0.6 }, RISK = { 3: 'Crítico', 2: 'Alto', 1: 'Medio' };
+const accesible = () => S.type !== 'est';
+const route = () => (S.alt ? ALT : RT)[accesible() ? 'acc' : 'est'];
 
 /* ---------- Accesibilidad: alto contraste y tamaño de texto ---------- */
 function applyA11y() {
@@ -65,7 +66,7 @@ $('#f-perfil').onsubmit = e => {
   if (n.length < 2) return msg('#m-perfil', 'Escribe tu nombre.');
   if (!m) return msg('#m-perfil', 'Selecciona cómo te desplazas.');
   if (!$('#cons').checked) return msg('#m-perfil', 'Debes aceptar el uso de tus datos para guardar el perfil.');
-  S.profile = { nom: n, mov: m }; S.type = m === 'sr' ? 'sr' : 'mu'; $('#tipo').value = S.type; save();
+  S.profile = { nom: n, mov: m }; S.type = m === 'sr' ? 'sr' : 'mu'; bloquearEstandar(); save();
   msg('#m-perfil', `Perfil guardado para ${n}.`, 1);
 };
 $('#f-brig').onsubmit = e => {
@@ -82,13 +83,25 @@ function speak(t) {
 }
 function planoG() { $('#plano-g').innerHTML = [1, 2, 3, 4, 5].map(i => `<div class="z ${i === 3 ? 'ref' : ''}"><b>Zona ${i}</b><br>${i === 3 ? 'Refugio B (destino)' : '&nbsp;'}</div>`).join(''); }
 function paso() {
-  const r = route();
-  if (S.step >= r.length) { $('#g-ins').textContent = 'Llegaste al destino. Pulsa «Estoy a salvo» en Ayuda humana.'; $('#g-met').textContent = 'Quedan 0 m'; $('#b-sig').disabled = true; return; }
-  const rest = r.slice(S.step).reduce((a, x) => a + x[1], 0);
+  const r = route(), acc = accesible(), v = SPEED[S.type];
+  /* HU17 / HU24: diferenciación explícita entre ruta estándar y ruta inclusiva adaptada */
+  $('#g-badge').hidden = !acc;
+  $('#g-ruta').textContent = acc
+    ? `Ruta inclusiva adaptada (PMR / silla de ruedas / adulto mayor). Ruta 100% libre de barreras: diríjase a la ${S.alt ? 'Rampa Este' : 'Rampa Oeste'} / Zona de Refugio Seguro Piso 5 (capacidad: 8 personas, presurizada; datos de simulación).`
+    : 'Ruta estándar (general): incluye escaleras y no es apta para movilidad reducida.';
+  const rest = r.slice(S.step).reduce((a, x) => a + x[1], 0), sec = Math.ceil(rest / v);
+  $('#g-met').textContent = `Quedan ${rest} m · aprox. ${Math.max(1, Math.ceil(sec / 60))} min`;
+  $('#g-eta').textContent = `ETA: ${Math.floor(sec / 60)} min ${sec % 60} s (a ${String(v).replace('.', ',')} m/s${acc ? ', velocidad reducida' : ''})`;
+  if (S.step >= r.length) { $('#g-ins').textContent = 'Llegaste al destino. Pulsa «Estoy a salvo» en Ayuda humana.'; $('#g-met').textContent = 'Quedan 0 m'; $('#g-eta').textContent = 'ETA: 0 min 0 s'; $('#b-sig').disabled = true; return; }
   $('#g-ins').textContent = r[S.step][0];
-  $('#g-met').textContent = `Quedan ${rest} m · aprox. ${Math.max(1, Math.ceil(rest / PACE[S.type]))} min`;
   $('#g-pos').textContent = `Baliza B-${S.step + 1} · Piso 5 · precisión ±2 m`;
   if ($('#vib').checked) { buzz(200); speak(r[S.step][0]); }
+}
+/* Con un perfil de movilidad guardado, la ruta estándar queda bloqueada: nunca se ofrece un tramo con escaleras */
+function bloquearEstandar() {
+  const o = $('#tipo option[value=est]'); o.disabled = !!S.profile;
+  if (S.profile && S.type === 'est') S.type = 'mu';
+  $('#tipo').value = S.type; $('#tipo').title = S.profile ? 'Tu perfil usa siempre la ruta inclusiva adaptada.' : '';
 }
 $('#tipo').onchange = e => { S.type = e.target.value; save(); };
 $('#b-ini').onclick = () => { S.step = 0; S.alt = false; msg('#g-av', ''); ['#b-sig', '#b-rep', '#b-blq'].forEach(s => { $(s).disabled = false; }); paso(); };
@@ -103,8 +116,9 @@ $('#b-pedir').onclick = () => {
     S.tk = '#EA-0405'; const p = S.profile;
     S.occ.push({ n: p ? p.nom : 'Tú', t: p && p.mov === 'am' ? 'AM' : 'PMR', z: 2, r: 3, s: 'p', mine: 1 });
     $('#a-est').textContent = `Solicitud ${S.tk} enviada. Buscando brigadista cercano…`; renderPanel();
-    setTimeout(() => {
-      if (!S.occ.find(o => o.mine && o.s === 's')) {
+    $('#enlace').hidden = false; $('#b-cancel').hidden = false; $('#aux-est').textContent = 'Buscando brigadista cercano…';
+    S.tm = setTimeout(() => {
+      if (S.tk && !S.occ.find(o => o.mine && o.s === 's')) {
         const t = 'Auxilio confirmado: Ricardo Gómez viene en camino (ETA: 2 min).';
         $('#a-est').textContent = t; $('#aux-est').textContent = 'Ricardo Gómez viene en camino (ETA: 2 min).';
       }
@@ -114,6 +128,14 @@ $('#b-pedir').onclick = () => {
   if (!aux.open) aux.showModal();
 };
 $('#aux-x').onclick = () => aux.close();
+/* Heurística 3 de Nielsen: control y libertad del usuario */
+function cancelarLlamada() {
+  clearTimeout(S.tm); S.occ = S.occ.filter(o => !o.mine); S.tk = null;
+  $('#enlace').hidden = true; $('#b-cancel').hidden = true; $('#aux-est').textContent = '';
+  $('#a-est').textContent = 'Solicitud cancelada: falsa alarma registrada. No se enviará ningún brigadista.';
+  if (aux.open) aux.close(); renderPanel();
+}
+$('#aux-cancel').onclick = cancelarLlamada; $('#b-cancel').onclick = cancelarLlamada;
 $('#rap').onclick = e => { if (e.target.tagName === 'BUTTON') $('#a-log').textContent = 'Enviado: ' + e.target.textContent; };
 $('#f-med').onsubmit = e => {
   e.preventDefault();
@@ -125,7 +147,7 @@ $('#b-salvo').onclick = () => salvo.showModal();
 $('#c-no').onclick = () => salvo.close();
 $('#c-si').onclick = () => {
   let o = S.occ.find(x => x.mine); if (!o) { o = { n: 'Tú', t: 'PMR', z: 2, r: 1, s: 's', mine: 1 }; S.occ.push(o); }
-  o.s = 's'; salvo.close(); $('#a-est').textContent = 'Confirmado: estás a salvo. Tu ubicación en vivo se detuvo.'; renderPanel();
+  o.s = 's'; salvo.close(); $('#enlace').hidden = true; $('#b-cancel').hidden = true; $('#a-est').textContent = 'Confirmado: estás a salvo. Tu ubicación en vivo se detuvo.'; renderPanel();
 };
 
 /* ---------- HU33-HU37, HU32: panel de brigadistas ---------- */
@@ -170,7 +192,18 @@ $('#f-ref').onsubmit = e => {
   S.refs.push({ n, t: $('#rt').value }); save(); listaRefs(); $('#rn').value = ''; msg('#m-ref', 'Agregado.', 1); planoE();
 };
 
+/* ---------- Navegación móvil accesible (≤768 px) ---------- */
+const btnMenu = $('#btn-menu'), navMenu = $('#nav-menu'), mq = matchMedia('(max-width: 768px)');
+function setMenu(abierto) {
+  navMenu.classList.toggle('open', abierto); btnMenu.setAttribute('aria-expanded', String(abierto));
+  btnMenu.setAttribute('aria-label', abierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+}
+btnMenu.onclick = () => setMenu(btnMenu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && btnMenu.getAttribute('aria-expanded') === 'true') { setMenu(false); btnMenu.focus(); } });
+navMenu.addEventListener('click', e => { if (e.target.closest('a') && mq.matches) setMenu(false); });
+mq.addEventListener('change', () => setMenu(false));
+
 /* ---------- Inicio ---------- */
 load(); applyA11y(); gravedad(0, 0); planoG(); renderPanel(); listaRefs();
 if (S.profile) { $('#nom').value = S.profile.nom; const r = $(`input[name=mov][value=${S.profile.mov}]`); if (r) r.checked = true; }
-$('#tipo').value = S.type; if (S.building) { $('#edi').value = S.building; cargarEdificio(+S.building); }
+bloquearEstandar(); if (S.building) { $('#edi').value = S.building; cargarEdificio(+S.building); }

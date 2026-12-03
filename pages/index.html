@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EvacuAcces · Evacuación accesible y guiada</title>
 <meta name="description" content="EvacuAcces guía a personas con movilidad reducida y adultos mayores durante un sismo o incendio y conecta con las brigadas del edificio.">
+<meta name="author" content="VíaSegura · Grupo 2 · UPC 2026-2">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1E293B">
+<link rel="canonical" href="https://diegoaceks.github.io/landingpageevacuacces/pages/index.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="EvacuAcces">
+<meta property="og:title" content="EvacuAcces · Evacuación accesible y guiada">
+<meta property="og:description" content="Guiado sin escaleras, ayuda humana confirmada y panel para brigadistas. Proyecto de VíaSegura (UPC).">
+<meta property="og:url" content="https://diegoaceks.github.io/landingpageevacuacces/pages/index.html">
+<meta property="og:image" content="https://diegoaceks.github.io/landingpageevacuacces/assets/images/og-evacuacces.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EvacuAcces: evacuar con seguridad, sin quedarte atrás">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EvacuAcces · Evacuación accesible y guiada">
+<meta name="twitter:description" content="Guiado sin escaleras, ayuda humana confirmada y panel para brigadistas.">
+<meta name="twitter:image" content="https://diegoaceks.github.io/landingpageevacuacces/assets/images/og-evacuacces.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -17,7 +35,8 @@
   <button type="button" class="b-tool" data-testid="a11y-contrast" id="hc" aria-pressed="false">Alto contraste</button>
 </div>
 <header class="top"><div class="bar"><a class="logo" href="#inicio">EvacuAcces</a>
-<nav aria-label="Secciones"><a href="#proyecto">Proyecto</a><a href="#como">Cómo funciona</a><a href="#segmentos">Para quién</a><a href="#equipo">Equipo</a><a href="#demo">Demo</a></nav></div></header>
+<button type="button" id="btn-menu" class="menu-btn" data-testid="menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación"><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menú</span></button>
+<nav id="nav-menu" data-testid="nav-menu" aria-label="Secciones"><a href="#proyecto">Proyecto</a><a href="#como">Cómo funciona</a><a href="#segmentos">Para quién</a><a href="#equipo">Equipo</a><a href="#demo">Demo</a></nav></div></header>
 <main id="contenido">
 <section class="hero" id="inicio" aria-labelledby="t-hero"><p class="kicker">VíaSegura · HCI for UX Design · UPC</p>
 <h1 id="t-hero">Evacuar con seguridad, sin quedarte atrás</h1>
@@ -76,11 +95,11 @@
 
 <section id="guiado" aria-labelledby="t-guiado" data-testid="sec-guiado"><h2 id="t-guiado">Guiado de evacuación</h2>
 <div class="grid"><div class="card"><h3>Tipo de guiado <small class="hu">HU24</small></h3>
-<label for="tipo">Selecciona</label><select id="tipo" data-testid="guiado-tipo"><option value="est">Estándar</option><option value="mu">Muletas o bastón</option><option value="sr">Silla de ruedas</option></select>
+<label for="tipo">Selecciona</label><select id="tipo" data-testid="guiado-tipo"><option value="est">Ruta estándar (general)</option><option value="mu">Ruta inclusiva adaptada: muletas, bastón o adulto mayor</option><option value="sr">Ruta inclusiva adaptada: silla de ruedas</option></select>
 <label class="chk"><input type="checkbox" id="vib" data-testid="guiado-vib"> <span>Vibración y voz automáticas <small class="hu">HU06</small></span></label>
 <button class="b-ok" id="b-ini" type="button" data-testid="guiado-iniciar">Iniciar guiado</button></div>
 <div class="screen" role="region" aria-labelledby="g-tit"><h3 id="g-tit">Instrucción actual <small class="hu">HU22</small></h3><p class="big" id="g-ins" data-testid="guiado-instruccion" aria-live="assertive">Inicia el guiado.</p>
-<p id="g-met" data-testid="guiado-metros"></p><p id="g-pos" data-testid="guiado-baliza"></p><p class="notice" id="g-av" data-testid="guiado-aviso" role="status"></p>
+<p id="g-ruta" class="route-kind" data-testid="guiado-ruta"></p><p><span id="g-badge" class="badge" data-testid="guiado-badge" hidden>✓ Ruta accesible: sin escaleras</span></p><p id="g-met" data-testid="guiado-metros"></p><p id="g-eta" data-testid="guiado-eta"></p><p id="g-pos" data-testid="guiado-baliza"></p><p class="notice" id="g-av" data-testid="guiado-aviso" role="status"></p>
 <button class="b-sec-d" id="b-sig" type="button" data-testid="guiado-siguiente" disabled>Siguiente instrucción</button><button class="b-sec-d" id="b-rep" type="button" data-testid="guiado-voz" disabled aria-label="Escuchar instrucción de nuevo">🔊 Escuchar de nuevo</button><button class="b-amb" id="b-blq" type="button" data-testid="guiado-bloqueo" disabled>Simular bloqueo</button></div></div>
 <div class="card mt"><h3>Plano y zona de refugio <small class="hu">HU21</small></h3><div class="zones" id="plano-g" data-testid="guiado-plano"></div>
 <p class="note">Ruta accesible: HU17 · Recálculo: HU18 · Distancia y tiempo: HU19 · Balizas: HU20 · Voz: HU13.</p></div></section>
@@ -88,6 +107,8 @@
 <section id="ayuda" aria-labelledby="t-ayuda" data-testid="sec-ayuda"><h2 id="t-ayuda">Ayuda humana</h2>
 <div class="grid"><div class="card"><h3>Solicitud <small class="hu">HU25</small><small class="hu">HU26</small></h3>
 <button class="b-red big-btn" id="b-pedir" type="button" data-testid="ayuda-pedir">Solicitar asistencia humana</button><p id="a-est" data-testid="ayuda-estado" role="status" aria-live="polite">Sin solicitud.</p>
+<div id="enlace" class="radar" data-testid="enlace-simulado" role="status" aria-live="polite" hidden><span class="pulse" aria-hidden="true"></span><div><b>SIMULACIÓN DE ENLACE DE EMERGENCIA (Centro de Mando Activo)</b><br><span>Conexión simulada con Centro de Mando Torre A (Brigadista asignado: Ricardo Gómez - BRIG-2026).</span></div></div>
+<button class="b-sec" id="b-cancel" type="button" data-testid="ayuda-cancelar" hidden>Cancelar llamada / Falsa alarma</button>
 <h3>Respuestas rápidas <small class="hu">HU27</small></h3><div id="rap" class="qr"><button class="b-sec" type="button" data-testid="rap-bien">Estoy bien</button><button class="b-sec" type="button" data-testid="rap-humo">Hay humo</button><button class="b-sec" type="button" data-testid="rap-moverme">No puedo moverme</button><button class="b-sec" type="button" data-testid="rap-aire">Necesito aire</button></div><p id="a-log" data-testid="ayuda-log" role="status" aria-live="polite"></p></div>
 <form id="f-med" class="card" novalidate><h3>Necesidades de asistencia <small class="hu">HU29</small></h3>
 <label for="med">¿Qué ayuda necesitas?</label><textarea id="med" data-testid="med-texto" rows="3" aria-describedby="m-med"></textarea>
@@ -115,8 +136,8 @@
 </main>
 
 <dialog id="dlg-aux" data-testid="dialog-auxilio" aria-labelledby="aux-t"><h2 id="aux-t">Auxilio solicitado</h2>
-<p><b>Ticket <span id="aux-tk" data-testid="auxilio-ticket"></span></b></p><p id="aux-est" data-testid="auxilio-estado" aria-live="polite"></p>
-<button class="b-ok" id="aux-x" type="button" data-testid="auxilio-cerrar">Cerrar</button></dialog>
+<p><b>Ticket <span id="aux-tk" data-testid="auxilio-ticket"></span></b></p><p class="sim-tag">SIMULACIÓN DE ENLACE DE EMERGENCIA (Centro de Mando Activo)</p><p id="aux-est" data-testid="auxilio-estado" aria-live="polite"></p>
+<button class="b-ok" id="aux-x" type="button" data-testid="auxilio-cerrar">Cerrar</button><button class="b-sec" id="aux-cancel" type="button" data-testid="auxilio-cancelar">Cancelar llamada / Falsa alarma</button></dialog>
 <dialog id="dlg-salvo" data-testid="dialog-salvo" aria-labelledby="sal-t"><h2 id="sal-t">¿Confirmas que estás a salvo?</h2><p>Tu ubicación en vivo se detendrá.</p>
 <button class="b-ok" id="c-si" type="button" data-testid="salvo-si">Sí, estoy a salvo</button><button class="b-sec" id="c-no" type="button" data-testid="salvo-no">Todavía no</button></dialog>
 <footer><p>EvacuAcces · Proyecto académico de HCI for UX Design (1ASI0784) · UPC · Simulación sin servidor.</p></footer>
