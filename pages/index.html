@@ -3,116 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvacuAcces: evacuación accesible y guiada</title>
-<meta name="description" content="Demostración interactiva de EvacuAcces: guiado dinámico de evacuación para personas con movilidad reducida, adultos mayores y brigadistas.">
+<title>EvacuAcces · Evacuación accesible y guiada</title>
+<meta name="description" content="EvacuAcces guía a personas con movilidad reducida y adultos mayores durante un sismo o incendio y conecta con las brigadas del edificio.">
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><div class="bar"><span class="logo">EvacuAcces</span>
-<nav aria-label="Secciones"><a href="#proyecto">Proyecto</a><a href="#como">Cómo funciona</a><a href="#segmentos">Para quién</a><a href="#equipo">Equipo</a><a href="#demo">Prueba la demo</a></nav></div></header>
+<div class="a11y" role="toolbar" aria-label="Accesibilidad">
+  <span>Accesibilidad</span>
+  <button type="button" class="b-tool" data-testid="a11y-font-down" id="fs-down" aria-label="Reducir tamaño de texto">A−</button>
+  <button type="button" class="b-tool" data-testid="a11y-font-up" id="fs-up" aria-label="Aumentar tamaño de texto">A+</button>
+  <button type="button" class="b-tool" data-testid="a11y-contrast" id="hc" aria-pressed="false">Alto contraste</button>
+</div>
+<header class="top"><div class="bar"><a class="logo" href="#inicio">EvacuAcces</a>
+<nav aria-label="Secciones"><a href="#proyecto">Proyecto</a><a href="#como">Cómo funciona</a><a href="#segmentos">Para quién</a><a href="#equipo">Equipo</a><a href="#demo">Demo</a></nav></div></header>
 <main id="contenido">
-<div class="hero"><p class="kicker">Proyecto de HCI for UX Design · UPC</p><h1>Evacuar con seguridad, sin quedarte atrás</h1>
-<p>EvacuAcces guía a personas con movilidad reducida y a adultos mayores por rutas accesibles durante un sismo o un incendio, y conecta a quienes necesitan ayuda con las brigadas de seguridad del edificio.</p>
-<p><a class="cta" href="#demo">Prueba la demo</a> <a class="cta sec" href="#proyecto">Conoce el proyecto</a></p></div>
+<section class="hero" id="inicio" aria-labelledby="t-hero"><p class="kicker">VíaSegura · HCI for UX Design · UPC</p>
+<h1 id="t-hero">Evacuar con seguridad, sin quedarte atrás</h1>
+<p class="lead">EvacuAcces guía a personas con movilidad reducida y a adultos mayores por rutas sin escaleras durante un sismo o un incendio, y conecta a quien necesita ayuda con la brigada del edificio.</p>
+<p><a class="cta" href="#demo">Probar la demo</a><a class="cta sec" href="#proyecto">Conocer el proyecto</a></p></section>
 
 <section id="proyecto" aria-labelledby="t-proy"><h2 id="t-proy">El problema</h2>
-<p class="lead">Las rutas y los avisos de evacuación suelen pensarse para quien puede bajar escaleras con rapidez.</p>
-<div class="grid"><div class="card"><h3>Barreras físicas</h3><p>Las escaleras exigen más esfuerzo y tiempo, y apresurarse aumenta el riesgo de caídas.</p><p class="q">«Apresurarme aumenta el riesgo de caerme.» (entrevistado con movilidad reducida)</p></div>
-<div class="card"><h3>Poca confianza en lo automático</h3><p>Quien se desplaza con apoyo prefiere confirmar con una persona antes de seguir una ruta de una aplicación.</p><p class="q">«Prefiero confirmación de una persona antes de confiar en una aplicación.»</p></div>
-<div class="card"><h3>Brigadas sin información</h3><p>Los brigadistas recorren los pisos sin una lista actualizada y descubren los bloqueos sobre la marcha.</p><p class="q">«No siempre tenemos una lista actualizada de personas que necesitan asistencia.» (brigadista)</p></div></div>
-<h2 style="margin-top:28px">Nuestra solución</h2>
-<div class="grid"><div class="card"><h3>Guiado accesible</h3><p>Una sola instrucción por pantalla, ruta sin escaleras según tu perfil y recálculo si hay un bloqueo.</p></div>
-<div class="card"><h3>Ayuda humana confirmada</h3><p>Solicita asistencia, comparte tu ubicación y recibe la confirmación de quién va en camino.</p></div>
-<div class="card"><h3>Panel para brigadistas</h3><p>Mapa de calor, lista de solicitudes por riesgo, censo en vivo y registro de vías bloqueadas.</p></div></div></section>
+<p class="lead">En el Perú, 3 051 612 personas (10,4 %) declararon alguna discapacidad en el Censo 2017 del INEI, y los avisos de evacuación suelen pensarse para quien baja escaleras con rapidez.</p>
+<div class="grid"><article class="card"><h3>Barreras físicas</h3><p>Las escaleras exigen más esfuerzo y apresurarse aumenta el riesgo de caída.</p><p class="q">«Apresurarme aumenta el riesgo de caerme.» (E2)</p></article>
+<article class="card"><h3>Confianza en lo humano</h3><p>Quien se desplaza con apoyo prefiere confirmar con una persona antes de seguir una ruta automática.</p><p class="q">«Prefiero confirmación de una persona antes de confiar en una aplicación.» (E1)</p></article>
+<article class="card"><h3>Brigadas sin información</h3><p>Los brigadistas recorren piso por piso sin una lista actualizada y descubren los bloqueos sobre la marcha.</p><p class="q">«No siempre tenemos una lista actualizada de personas que necesitan asistencia.» (E5)</p></article></div>
+<h2 class="mt">Nuestra solución</h2>
+<div class="grid"><article class="card"><h3>Guiado accesible</h3><p>Una sola instrucción por pantalla, ruta sin escaleras según el perfil y recálculo si hay un bloqueo.</p></article>
+<article class="card"><h3>Ayuda humana confirmada</h3><p>Solicitas asistencia, compartes tu ubicación y recibes la confirmación de quién va en camino.</p></article>
+<article class="card"><h3>Panel para brigadistas</h3><p>Mapa de calor, cola por riesgo, censo en vivo y registro de vías bloqueadas.</p></article></div></section>
 
 <section id="como" aria-labelledby="t-como"><h2 id="t-como">Cómo funciona</h2>
-<ol class="steps"><li><b>Configura tu perfil.</b> Indicas cómo te desplazas y tu contacto de emergencia.</li><li><b>Recibe la alerta.</b> Una pantalla única te dice qué hacer primero.</li><li><b>Sigue la ruta.</b> Instrucciones de una en una, con voz y vibración opcionales.</li><li><b>Pide ayuda si la necesitas.</b> Un brigadista recibe tu solicitud y confirma que va en camino.</li></ol></section>
+<ol class="steps"><li><b>Configura tu perfil.</b> Indicas cómo te desplazas y tu contacto de emergencia.</li><li><b>Recibe la alerta.</b> Una pantalla única dice qué hacer primero.</li><li><b>Sigue la ruta.</b> Instrucciones de una en una, con voz y vibración opcionales.</li><li><b>Pide ayuda si la necesitas.</b> Un brigadista recibe tu solicitud y confirma que va en camino.</li></ol></section>
 
 <section id="segmentos" aria-labelledby="t-seg"><h2 id="t-seg">Para quién es</h2>
-<div class="grid"><div class="card"><h3>Personas con movilidad reducida</h3><p>Usan muletas, bastón o silla de ruedas y necesitan rutas accesibles y confirmación de ayuda.</p></div>
-<div class="card"><h3>Adultos mayores</h3><p>Prefieren señales conocidas e instrucciones simples, sin cambios que generen dudas.</p></div>
-<div class="card"><h3>Brigadistas</h3><p>Necesitan saber dónde está cada persona que requiere asistencia y qué vías están bloqueadas.</p></div></div></section>
+<div class="grid"><article class="card"><h3>Carlos A.</h3><p>Persona con movilidad reducida: usa muletas, busca rutas sin escaleras y zonas de refugio.</p></article>
+<article class="card"><h3>Isabel D.</h3><p>Adulta mayor: prefiere señales conocidas e instrucciones simples, una a la vez.</p></article>
+<article class="card"><h3>Ricardo G.</h3><p>Brigadista: opera el panel con mapa de calor, cola de espera y censo en tiempo real.</p></article></div></section>
 
-<section id="equipo" aria-labelledby="t-eq"><h2 id="t-eq">Equipo ViaSegura</h2>
-<ul class="l"><li>Horna Díaz, Diego Sahid</li><li>Parimango Valverde, Marzi Zoe</li><li>Rodriguez Beingolea, Mayra Yadira</li><li>Huacachi Rivera, William Gonzalo</li><li>Blas Ordinola, Favio Alonso</li></ul>
-<p class="lead" style="margin-top:12px">Universidad Peruana de Ciencias Aplicadas · Ingeniería de Software e Ingeniería de Sistemas de Información</p></section>
+<section id="equipo" aria-labelledby="t-eq"><h2 id="t-eq">Equipo ViaSegura · Grupo 2</h2>
+<ul class="plain"><li>Horna Díaz, Diego Sahid · U202512246</li><li>Parimango Valverde, Marzi Zoe · U20251B068</li><li>Rodriguez Beingolea, Mayra Yadira · U20251H453</li><li>Huacachi Rivera, William Gonzalo · U20251A657</li><li>Blas Ordinola, Favio Alonso · U202513125</li></ul></section>
 
-<div id="demo"><h2 style="margin:28px 0 0;font-size:32px">Prueba la demo</h2><p class="lead">Todo es una simulación: no se envían datos a ningún servidor. Cada control indica la historia de usuario (HU) que cumple.</p></div>
+<div id="demo" class="demo-head"><h2>Prueba la demo</h2><p class="lead">Es una simulación: no se envía nada a un servidor. Los datos de ejemplo, como los 142 evacuados, son ficticios. Cada control indica la HU que cumple.</p></div>
 
-<section id="perfil" aria-labelledby="t-perfil"><h2 id="t-perfil">Tu perfil de accesibilidad</h2>
-<p class="lead">Dinos cómo te desplazas para que la ruta se adapte a ti.</p>
+<section id="perfil" aria-labelledby="t-perfil" data-testid="sec-perfil"><h2 id="t-perfil">Tu perfil de accesibilidad</h2>
 <div class="grid">
 <form id="f-perfil" class="card" novalidate><h3>Registro <small class="hu">HU01</small><small class="hu">HU08</small></h3>
-<label for="nom">Nombre</label><input type="text" id="nom" autocomplete="name" aria-describedby="m-perfil">
+<label for="nom">Nombre</label><input type="text" id="nom" data-testid="perfil-nombre" autocomplete="name" aria-describedby="m-perfil">
 <fieldset><legend>¿Cómo te desplazas?</legend>
-<label class="opt"><input type="radio" name="mov" value="sr"> Silla de ruedas</label>
-<label class="opt"><input type="radio" name="mov" value="mu"> Muletas</label>
-<label class="opt"><input type="radio" name="mov" value="ba"> Bastón</label>
-<label class="opt"><input type="radio" name="mov" value="am"> Adulto mayor</label></fieldset>
-<label class="chk"><input type="checkbox" id="cons"> <span>Acepto que mis datos de movilidad se usen solo durante una emergencia activa.</span></label>
-<details><summary>Aviso de privacidad</summary><p>Tus datos de movilidad y salud se protegen según la Ley N.º 29733 y solo los ve la brigada durante una emergencia activa.</p></details>
-<button class="b-ok" type="submit">Guardar perfil</button><p class="msg" id="m-perfil" role="status"></p></form>
+<label class="opt"><input type="radio" name="mov" value="sr" data-testid="mov-sr"> Silla de ruedas</label>
+<label class="opt"><input type="radio" name="mov" value="mu" data-testid="mov-mu"> Muletas</label>
+<label class="opt"><input type="radio" name="mov" value="ba" data-testid="mov-ba"> Bastón</label>
+<label class="opt"><input type="radio" name="mov" value="am" data-testid="mov-am"> Adulto mayor</label></fieldset>
+<label class="chk"><input type="checkbox" id="cons" data-testid="perfil-consent"> <span>Acepto que mis datos de movilidad se usen solo durante una emergencia activa.</span></label>
+<details><summary>Aviso de privacidad</summary><p>Tus datos de movilidad y salud se tratan según la Ley N.º 29733 y solo los ve la brigada durante una emergencia activa. Esta demo los guarda únicamente en tu navegador.</p></details>
+<button class="b-ok" type="submit" data-testid="perfil-guardar">Guardar perfil</button><p class="msg" id="m-perfil" data-testid="perfil-msg" role="status"></p></form>
 <form id="f-brig" class="card" novalidate><h3>Acceso de brigadistas <small class="hu">HU03</small></h3>
-<label for="cod">Código institucional (demostración: BRIG-2026)</label><input type="text" id="cod" autocomplete="off" aria-describedby="m-brig">
-<button class="b-sec" type="submit">Activar rol de brigadista</button><p class="msg" id="m-brig" role="status"></p></form>
+<label for="cod">Código institucional (demo: BRIG-2026)</label><input type="text" id="cod" data-testid="brig-codigo" autocomplete="off" aria-describedby="m-brig">
+<button class="b-sec" type="submit" data-testid="brig-activar">Activar rol de brigadista</button><p class="msg" id="m-brig" data-testid="brig-msg" role="status"></p></form>
 </div></section>
 
-<section id="alerta" aria-labelledby="t-alerta"><h2 id="t-alerta">Alerta de emergencia</h2>
-<p class="lead">Simula un siniestro y observa la pantalla única de emergencia.</p>
+<section id="alerta" aria-labelledby="t-alerta" data-testid="sec-alerta"><h2 id="t-alerta">Alerta de emergencia</h2>
 <div class="grid"><div class="card"><h3>Simulador <small class="hu">HU09</small><small class="hu">HU10</small></h3>
-<button class="b-red" id="b-sismo" type="button">Simular sismo</button>
-<label for="piso">Piso del foco de incendio</label><select id="piso"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
-<button class="b-red" id="b-fuego" type="button">Simular incendio</button></div>
-<div class="screen" id="pantalla" role="region" aria-labelledby="p-tit" tabindex="-1"><h3 id="p-tit">Sin alerta activa</h3><p class="big" id="p-txt">Pulsa un simulador.</p>
-<p id="p-cuenta" aria-live="polite"></p>
-<div hidden id="p-acc"><span class="tag">Pantalla única <small class="hu">HU11</small></span><br><button class="b-ok" id="b-ruta" type="button">Ver ruta sugerida</button><button class="b-red" id="b-aux" type="button">Solicitar auxilio</button></div></div></div>
-<div class="card" style="margin-top:16px"><h3>Gravedad por zonas <small class="hu">HU14</small></h3><div class="zones" id="gravedad" aria-live="polite"></div></div></section>
+<button class="b-red" id="b-sismo" type="button" data-testid="sim-sismo">Simular sismo</button>
+<label for="piso">Piso del foco de incendio</label><select id="piso" data-testid="sim-piso"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
+<button class="b-red" id="b-fuego" type="button" data-testid="sim-incendio">Simular incendio</button></div>
+<div class="screen" id="pantalla" data-testid="alerta-pantalla" role="region" aria-labelledby="p-tit" tabindex="-1"><h3 id="p-tit" data-testid="alerta-titulo">Sin alerta activa</h3><p class="big" id="p-txt">Pulsa un simulador.</p>
+<p id="p-cuenta" data-testid="alerta-cuenta" aria-live="polite"></p>
+<div hidden id="p-acc" data-testid="alerta-acciones"><span class="tag">Pantalla única <small class="hu">HU11</small></span><br><button class="b-ok" id="b-ruta" type="button" data-testid="alerta-ruta">Ver ruta sugerida</button><button class="b-red" id="b-aux" type="button" data-testid="alerta-auxilio">Solicitar auxilio</button></div></div></div>
+<div class="card mt"><h3>Gravedad por zonas <small class="hu">HU14</small></h3><div class="zones" id="gravedad" data-testid="gravedad-zonas" aria-live="polite"></div></div></section>
 
-<section id="guiado" aria-labelledby="t-guiado"><h2 id="t-guiado">Guiado de evacuación</h2>
-<p class="lead">Una instrucción a la vez, con ruta sin escaleras según tu perfil.</p>
+<section id="guiado" aria-labelledby="t-guiado" data-testid="sec-guiado"><h2 id="t-guiado">Guiado de evacuación</h2>
 <div class="grid"><div class="card"><h3>Tipo de guiado <small class="hu">HU24</small></h3>
-<label for="tipo">Selecciona</label><select id="tipo"><option value="est">Estándar</option><option value="mu">Muletas o bastón</option><option value="sr">Silla de ruedas</option></select>
-<label class="chk"><input type="checkbox" id="vib"> <span>Vibración y voz automáticas <small class="hu">HU06</small></span></label>
-<button class="b-ok" id="b-ini" type="button">Iniciar guiado</button></div>
-<div class="screen" role="region" aria-labelledby="g-tit"><h3 id="g-tit">Instrucción actual <small class="hu">HU22</small></h3><p class="big" id="g-ins" aria-live="assertive">Inicia el guiado.</p>
-<p id="g-met"></p><p id="g-pos"></p><p class="msg" id="g-av" role="status"></p>
-<button class="b-sec" id="b-sig" type="button" disabled>Siguiente instrucción</button><button class="b-sec" id="b-rep" type="button" disabled>Escuchar de nuevo</button><button class="b-amb" id="b-blq" type="button" disabled>Simular bloqueo</button></div></div>
-<div class="card" style="margin-top:16px"><h3>Plano y zona de refugio <small class="hu">HU21</small></h3><div class="zones" id="plano-g"></div></div>
-<p class="lead">Ruta accesible: HU17. Recálculo: HU18. Distancia y tiempo: HU19. Posición por balizas: HU20. Lectura en voz alta: HU13.</p></section>
+<label for="tipo">Selecciona</label><select id="tipo" data-testid="guiado-tipo"><option value="est">Estándar</option><option value="mu">Muletas o bastón</option><option value="sr">Silla de ruedas</option></select>
+<label class="chk"><input type="checkbox" id="vib" data-testid="guiado-vib"> <span>Vibración y voz automáticas <small class="hu">HU06</small></span></label>
+<button class="b-ok" id="b-ini" type="button" data-testid="guiado-iniciar">Iniciar guiado</button></div>
+<div class="screen" role="region" aria-labelledby="g-tit"><h3 id="g-tit">Instrucción actual <small class="hu">HU22</small></h3><p class="big" id="g-ins" data-testid="guiado-instruccion" aria-live="assertive">Inicia el guiado.</p>
+<p id="g-met" data-testid="guiado-metros"></p><p id="g-pos" data-testid="guiado-baliza"></p><p class="notice" id="g-av" data-testid="guiado-aviso" role="status"></p>
+<button class="b-sec-d" id="b-sig" type="button" data-testid="guiado-siguiente" disabled>Siguiente instrucción</button><button class="b-sec-d" id="b-rep" type="button" data-testid="guiado-voz" disabled aria-label="Escuchar instrucción de nuevo">🔊 Escuchar de nuevo</button><button class="b-amb" id="b-blq" type="button" data-testid="guiado-bloqueo" disabled>Simular bloqueo</button></div></div>
+<div class="card mt"><h3>Plano y zona de refugio <small class="hu">HU21</small></h3><div class="zones" id="plano-g" data-testid="guiado-plano"></div>
+<p class="note">Ruta accesible: HU17 · Recálculo: HU18 · Distancia y tiempo: HU19 · Balizas: HU20 · Voz: HU13.</p></div></section>
 
-<section id="ayuda" aria-labelledby="t-ayuda"><h2 id="t-ayuda">Ayuda humana</h2>
-<p class="lead">Pide que una persona te asista y confirma cuando estés a salvo.</p>
+<section id="ayuda" aria-labelledby="t-ayuda" data-testid="sec-ayuda"><h2 id="t-ayuda">Ayuda humana</h2>
 <div class="grid"><div class="card"><h3>Solicitud <small class="hu">HU25</small><small class="hu">HU26</small></h3>
-<button class="b-red" id="b-pedir" type="button">Solicitar asistencia humana</button><p id="a-est" role="status" aria-live="polite">Sin solicitud.</p>
-<h3>Respuestas rápidas <small class="hu">HU27</small></h3><div id="rap"><button class="b-sec" type="button">Estoy bien</button><button class="b-sec" type="button">Hay humo</button><button class="b-sec" type="button">No puedo moverme</button></div><p id="a-log" role="status" aria-live="polite"></p></div>
+<button class="b-red big-btn" id="b-pedir" type="button" data-testid="ayuda-pedir">Solicitar asistencia humana</button><p id="a-est" data-testid="ayuda-estado" role="status" aria-live="polite">Sin solicitud.</p>
+<h3>Respuestas rápidas <small class="hu">HU27</small></h3><div id="rap" class="qr"><button class="b-sec" type="button" data-testid="rap-bien">Estoy bien</button><button class="b-sec" type="button" data-testid="rap-humo">Hay humo</button><button class="b-sec" type="button" data-testid="rap-moverme">No puedo moverme</button><button class="b-sec" type="button" data-testid="rap-aire">Necesito aire</button></div><p id="a-log" data-testid="ayuda-log" role="status" aria-live="polite"></p></div>
 <form id="f-med" class="card" novalidate><h3>Necesidades de asistencia <small class="hu">HU29</small></h3>
-<label for="med">¿Qué ayuda necesitas?</label><textarea id="med" rows="3" aria-describedby="m-med"></textarea>
-<label class="chk"><input type="checkbox" id="cmed"> <span>Autorizo compartirlo solo con el brigadista asignado.</span></label>
-<button class="b-sec" type="submit">Enviar</button><p class="msg" id="m-med" role="status"></p>
-<h3>Confirmación <small class="hu">HU15</small></h3><button class="b-ok" id="b-salvo" type="button">Estoy a salvo</button>
-<div id="conf" hidden><p>¿Confirmas que estás a salvo?</p><button class="b-ok" id="c-si" type="button">Sí, confirmo</button><button class="b-sec" id="c-no" type="button">No</button></div></form></div></section>
+<label for="med">¿Qué ayuda necesitas?</label><textarea id="med" data-testid="med-texto" rows="3" aria-describedby="m-med"></textarea>
+<label class="chk"><input type="checkbox" id="cmed" data-testid="med-consent"> <span>Autorizo compartirlo solo con el brigadista asignado.</span></label>
+<button class="b-sec" type="submit" data-testid="med-enviar">Enviar</button><p class="msg" id="m-med" data-testid="med-msg" role="status"></p>
+<h3>Confirmación <small class="hu">HU15</small></h3><button class="b-ok big-btn" id="b-salvo" type="button" data-testid="ayuda-salvo">Estoy a salvo</button></form></div></section>
 
-<section id="panel" aria-labelledby="t-panel"><h2 id="t-panel">Panel de brigadistas</h2>
-<p class="lead">Requiere activar el rol de brigadista (HU03) en la sección Perfil.</p>
-<div class="grid"><div class="card"><h3>Censo dinámico <small class="hu">HU36</small></h3><div class="cnt" aria-live="polite"><div><b id="n-ev">0</b>Evacuados</div><div><b id="n-pe">0</b>Pendientes</div></div>
-<h3 style="margin-top:14px">Solicitudes por riesgo <small class="hu">HU34</small><small class="hu">HU32</small></h3><ul class="l" id="lista"></ul><p class="msg" id="m-panel" role="status"></p></div>
+<section id="panel" aria-labelledby="t-panel" data-testid="sec-panel"><h2 id="t-panel">Panel de brigadistas</h2>
+<p class="lead">Requiere activar el rol de brigadista (HU03) en el perfil.</p>
+<div class="grid"><div class="card dark"><h3>Censo dinámico <small class="hu">HU36</small></h3><div class="cnt" aria-live="polite"><div><b id="n-ev" data-testid="censo-evacuados">0</b>Evacuados</div><div><b id="n-pe" data-testid="censo-pendientes">0</b>Pendientes</div></div>
+<h3 class="mt">Cola por criticidad <small class="hu">HU34</small><small class="hu">HU32</small></h3><ul class="l" id="lista" data-testid="cola-lista"></ul><p class="msg" id="m-panel" data-testid="panel-msg" role="status"></p></div>
 <div class="card"><h3>Mapa de calor <small class="hu">HU33</small><small class="hu">HU35</small></h3>
-<div role="group" aria-label="Filtro"><button class="b-sec" type="button" data-f="all" aria-pressed="true">Todos</button><button class="b-sec" type="button" data-f="PMR" aria-pressed="false">PMR</button><button class="b-sec" type="button" data-f="AM" aria-pressed="false">Adultos mayores</button></div>
-<div class="zones" id="calor"></div>
-<h3>Vía bloqueada <small class="hu">HU37</small></h3><label for="zb">Zona</label><select id="zb"><option value="1">Zona 1</option><option value="2">Zona 2</option><option value="3">Zona 3</option><option value="4">Zona 4</option><option value="5">Zona 5</option></select>
-<button class="b-amb" id="b-bloq" type="button">Marcar vía bloqueada</button></div></div></section>
+<div role="group" aria-label="Filtro"><button class="b-sec" type="button" data-f="all" data-testid="filtro-todos" aria-pressed="true">Todos</button><button class="b-sec" type="button" data-f="PMR" data-testid="filtro-pmr" aria-pressed="false">PMR</button><button class="b-sec" type="button" data-f="AM" data-testid="filtro-am" aria-pressed="false">Adultos mayores</button></div>
+<div class="zones" id="calor" data-testid="mapa-calor"></div>
+<h3>Vía bloqueada <small class="hu">HU37</small></h3><label for="zb">Zona</label><select id="zb" data-testid="bloqueo-zona"><option value="1">Zona 1</option><option value="2">Zona 2</option><option value="3">Zona 3</option><option value="4">Zona 4</option><option value="5">Zona 5</option></select>
+<button class="b-amb" id="b-bloq" type="button" data-testid="bloqueo-marcar">Marcar vía bloqueada</button></div></div></section>
 
-<section id="edificio" aria-labelledby="t-edi"><h2 id="t-edi">Edificio y planos</h2>
-<p class="lead">Elige el edificio, el piso y registra puntos seguros.</p>
+<section id="edificio" aria-labelledby="t-edi" data-testid="sec-edificio"><h2 id="t-edi">Edificio y planos</h2>
 <div class="grid"><div class="card"><h3>Edificio <small class="hu">HU07</small><small class="hu">HU41</small></h3>
-<label for="edi">Edificio (simula el QR de ingreso)</label><select id="edi"><option value="">Selecciona</option><option value="5">Clínica (demo, 5 pisos)</option><option value="3">Campus (demo, 3 pisos)</option></select>
-<label for="pl">Plano por piso</label><select id="pl" disabled><option>Elige un edificio</option></select><p class="msg ok" id="m-edi" role="status"></p><div class="zones" id="plano-e"></div></div>
+<label for="edi">Edificio (simula el QR de ingreso)</label><select id="edi" data-testid="edificio-select"><option value="">Selecciona</option><option value="5">Clínica (demo, 5 pisos)</option><option value="3">Campus (demo, 3 pisos)</option></select>
+<label for="pl">Plano por piso</label><select id="pl" data-testid="plano-select" disabled><option>Elige un edificio</option></select><p class="msg ok" id="m-edi" data-testid="edificio-msg" role="status"></p><div class="zones" id="plano-e" data-testid="plano-edificio"></div></div>
 <form id="f-ref" class="card" novalidate><h3>Refugios y puntos de encuentro <small class="hu">HU44</small></h3>
-<label for="rn">Nombre</label><input type="text" id="rn" aria-describedby="m-ref"><label for="rt">Tipo</label><select id="rt"><option>Zona de refugio</option><option>Punto de encuentro</option></select>
-<button class="b-ok" type="submit">Agregar</button><p class="msg" id="m-ref" role="status"></p><ul class="l" id="l-ref"></ul></form></div></section>
+<label for="rn">Nombre</label><input type="text" id="rn" data-testid="refugio-nombre" aria-describedby="m-ref"><label for="rt">Tipo</label><select id="rt" data-testid="refugio-tipo"><option>Zona de refugio</option><option>Punto de encuentro</option></select>
+<button class="b-ok" type="submit" data-testid="refugio-agregar">Agregar</button><p class="msg" id="m-ref" data-testid="refugio-msg" role="status"></p><ul class="l" id="l-ref" data-testid="refugio-lista"></ul></form></div></section>
 </main>
-<footer>EvacuAcces · Proyecto de HCI for UX Design (1ASI0784) · UPC · Simulación académica</footer>
+
+<dialog id="dlg-aux" data-testid="dialog-auxilio" aria-labelledby="aux-t"><h2 id="aux-t">Auxilio solicitado</h2>
+<p><b>Ticket <span id="aux-tk" data-testid="auxilio-ticket"></span></b></p><p id="aux-est" data-testid="auxilio-estado" aria-live="polite"></p>
+<button class="b-ok" id="aux-x" type="button" data-testid="auxilio-cerrar">Cerrar</button></dialog>
+<dialog id="dlg-salvo" data-testid="dialog-salvo" aria-labelledby="sal-t"><h2 id="sal-t">¿Confirmas que estás a salvo?</h2><p>Tu ubicación en vivo se detendrá.</p>
+<button class="b-ok" id="c-si" type="button" data-testid="salvo-si">Sí, estoy a salvo</button><button class="b-sec" id="c-no" type="button" data-testid="salvo-no">Todavía no</button></dialog>
+<footer><p>EvacuAcces · Proyecto académico de HCI for UX Design (1ASI0784) · UPC · Simulación sin servidor.</p></footer>
 <script src="../js/main.js"></script>
 </body></html>
